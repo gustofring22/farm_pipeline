@@ -1,0 +1,58 @@
+2026-11-02 16:21:09 | INFO     | run_id=20261102T132106Z-7ad105 | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-02 16:21:09 | ERROR    | run_id=20261102T132106Z-7ad105 | tab=sales | code=missing_tab | Tab 'sales' is in config.yaml but not in the sheet.
+2026-11-02 16:21:09 | WARNING  | run_id=20261102T132106Z-7ad105 | tab=Sales | code=unknown_tab | Tab 'Sales' is in the sheet but not in config.yaml.
+2026-11-02 16:21:09 | INFO     | run_id=20261102T132106Z-7ad105 | END FAILED | tabs_checked=6 | failures=1 | warnings=1
+2026-11-02 16:24:30 | INFO     | run_id=20261102T132427Z-109260 | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-02 16:24:30 | INFO     | run_id=20261102T132427Z-109260 | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-03 13:01:50 | INFO     | run_id=20261103T100146Z-e0ca41 | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-03 13:01:50 | INFO     | run_id=20261103T100146Z-e0ca41 | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-10 08:53:47 | INFO     | run_id=20261110T055343Z-28cdd7 | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-10 08:53:47 | INFO     | run_id=20261110T055343Z-28cdd7 | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-12 07:35:48 | INFO     | run_id=20261112T043541Z-642966 | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-12 07:35:48 | INFO     | run_id=20261112T043541Z-642966 | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-12 07:47:54 | INFO     | run_id=20261112T044749Z-e693ed | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-12 07:47:54 | INFO     | run_id=20261112T044749Z-e693ed | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-12 08:43:28 | INFO     | run_id=20261112T054324Z-8683bd | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-12 08:43:28 | INFO     | run_id=20261112T054324Z-8683bd | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-12 12:09:59 | INFO     | run_id=20261112T090955Z-6c5bb7 | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-12 12:09:59 | INFO     | run_id=20261112T090955Z-6c5bb7 | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-12 14:40:32 | INFO     | run_id=20261112T114028Z-37b2bf | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-12 14:40:32 | INFO     | run_id=20261112T114028Z-37b2bf | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-13 14:31:17 | INFO     | run_id=20261113T113112Z-c0f82b | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-13 14:31:17 | INFO     | run_id=20261113T113112Z-c0f82b | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-16 08:52:41 | INFO     | run_id=20261116T055236Z-72121f | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-16 08:52:41 | INFO     | run_id=20261116T055236Z-72121f | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-16 08:56:56 | INFO     | run_id=20261116T055648Z-7f8643 | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-16 08:56:56 | INFO     | run_id=20261116T055648Z-7f8643 | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-16 09:02:55 | INFO     | run_id=20261116T060249Z-a4380f | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-16 09:02:55 | INFO     | run_id=20261116T060249Z-a4380f | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-16 09:07:19 | INFO     | run_id=20261116T060713Z-67965c | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-16 09:07:19 | INFO     | run_id=20261116T060713Z-67965c | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-16 09:08:32 | INFO     | run_id=20261116T060827Z-3cf5d8 | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-16 09:08:32 | INFO     | run_id=20261116T060827Z-3cf5d8 | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-16 09:10:14 | INFO     | run_id=20261116T061010Z-ac926b | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-16 09:10:14 | INFO     | run_id=20261116T061010Z-ac926b | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-16 09:12:35 | INFO     | run_id=20261116T061231Z-72ebbd | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-16 09:12:35 | INFO     | run_id=20261116T061231Z-72ebbd | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-16 09:14:17 | INFO     | run_id=20261116T061413Z-3c37ca | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-16 09:14:17 | INFO     | run_id=20261116T061413Z-3c37ca | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-16 11:37:25 | INFO     | run_id=20261116T083720Z-d765f1 | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-16 11:37:25 | INFO     | run_id=20261116T083720Z-d765f1 | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-16 11:50:16 | INFO     | run_id=20261116T085012Z-078fdb | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-16 11:50:16 | INFO     | run_id=20261116T085012Z-078fdb | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-17 08:28:15 | INFO     | run_id=20261117T052811Z-6e712b | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-17 08:28:15 | INFO     | run_id=20261117T052811Z-6e712b | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-17 08:34:09 | INFO     | run_id=20261117T053358Z-0681fe | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-17 08:34:09 | INFO     | run_id=20261117T053358Z-0681fe | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-17 16:52:08 | INFO     | run_id=20261117T135147Z-a2b842 | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-17 16:52:08 | INFO     | run_id=20261117T135147Z-a2b842 | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-23 12:54:21 | INFO     | run_id=20261123T095411Z-44d21d | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-23 12:54:21 | INFO     | run_id=20261123T095411Z-44d21d | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-23 13:02:00 | INFO     | run_id=20261123T100151Z-646fec | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-23 13:02:00 | INFO     | run_id=20261123T100151Z-646fec | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-23 13:05:22 | INFO     | run_id=20261123T100513Z-519ee0 | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-23 13:05:22 | INFO     | run_id=20261123T100513Z-519ee0 | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-11-23 13:07:23 | INFO     | run_id=20261123T100714Z-5da546 | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-11-23 13:07:23 | INFO     | run_id=20261123T100714Z-5da546 | END PASSED | tabs_checked=7 | failures=0 | warnings=0
+2026-12-02 17:21:46 | INFO     | run_id=20261202T142134Z-272557 | START structure validation | sheet=Egg_Farm_Data_Entry_Template_Filled
+2026-12-02 17:21:46 | INFO     | run_id=20261202T142134Z-272557 | END PASSED | tabs_checked=7 | failures=0 | warnings=0

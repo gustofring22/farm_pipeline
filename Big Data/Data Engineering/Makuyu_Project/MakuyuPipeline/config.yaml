@@ -1,0 +1,197 @@
+header_row: 1
+date_format: "%Y-%m-%d"
+
+header_matching:
+  trim_spaces: true
+  case_sensitive: true
+
+tabs_to_ignore:
+  - README
+  - Check
+
+unknown_tabs: warn
+
+tabs:
+
+  Daily_Production:
+    kind: entry
+    key_column: Date
+    table: daily_production
+    columns:
+      - header: Date
+        db_column: entry_date
+        type: date
+      - header: Batch
+        db_column: batch
+        type: string
+      - header: Birds_Start
+        db_column: birds_start
+        type: integer
+        non_negative: true
+      - header: Eggs
+        db_column: eggs
+        type: integer
+        non_negative: true
+      - header: Broken
+        db_column: broken
+        type: integer
+        non_negative: true
+      - header: Dead
+        db_column: dead
+        type: integer
+        non_negative: true
+      - header: Feed_kg
+        db_column: feed_kg
+        type: float
+        non_negative: true
+      - header: Notes
+        db_column: notes
+        type: string
+      - header: Lay_Rate (auto)
+        db_column: lay_rate_auto
+        type: float
+        auto: true
+
+  Sales:
+    kind: entry
+    key_column: Date
+    table: sales
+    columns:
+      - header: Date
+        db_column: entry_date
+        type: date
+      - header: Customer
+        db_column: customer
+        type: string
+      - header: Trays
+        db_column: trays
+        type: float
+        non_negative: true
+      - header: Price_per_Tray
+        db_column: price_per_tray
+        type: float
+        non_negative: true
+      - header: Amount (auto)
+        db_column: amount_auto
+        type: float
+        auto: true
+      - header: Paid
+        db_column: paid
+        type: string
+      - header: Channel
+        db_column: channel
+        type: string
+      - header: Notes
+        db_column: notes
+        type: string
+
+  Ledger:
+    kind: entry
+    key_column: Date
+    table: ledger
+    columns:
+      - header: Date
+        db_column: entry_date
+        type: date
+      - header: Direction
+        db_column: direction
+        type: string
+      - header: Category
+        db_column: category
+        type: string
+      - header: Description
+        db_column: description
+        type: string
+      - header: Bags
+        db_column: bags
+        type: float
+        non_negative: true
+      - header: Amount_KES
+        db_column: amount_kes
+        type: float
+        non_negative: true
+      - header: Paid_By
+        db_column: paid_by
+        type: string
+      - header: Notes
+        db_column: notes
+        type: string
+
+  Stock_Counts:
+    kind: entry
+    key_column: Date
+    table: stock_counts
+    columns:
+      - header: Date
+        db_column: entry_date
+        type: date
+      - header: Counted_Trays
+        db_column: counted_trays
+        type: float
+        non_negative: true
+      - header: Counted_By
+        db_column: counted_by
+        type: string
+      - header: Notes
+        db_column: notes
+        type: string
+
+  Events:
+    kind: entry
+    key_column: Date
+    table: events
+    columns:
+      - header: Date
+        db_column: entry_date
+        type: date
+      - header: Event_Type
+        db_column: event_type
+        type: string
+      - header: Batch
+        db_column: batch
+        type: string
+      - header: Details
+        db_column: details
+        type: string
+
+  Lists:
+    kind: reference
+    key_column: null
+    table: lists
+    columns:
+      - header: Customers
+        db_column: customers
+        type: string
+      - header: Batches
+        db_column: batches
+        type: string
+      - header: Channels
+        db_column: channels
+        type: string
+      - header: Direction
+        db_column: direction
+        type: string
+      - header: Categories
+        db_column: categories
+        type: string
+      - header: Paid
+        db_column: paid
+        type: string
+      - header: Event types
+        db_column: event_types
+        type: string
+
+  Settings:
+    kind: reference
+    key_column: Setting
+    table: settings
+    columns:
+      - header: Setting
+        db_column: setting
+        type: string
+      - header: Value
+        db_column: value
+        type: string
+      - header: Note
+        db_column: note
+        type: string

@@ -1,0 +1,319 @@
+2026-11-17 08:33:58 | INFO     | run_id=20261117T053358Z-0681fe | pipeline | START ingest | host=ep-frosty-sea-b5n11cr7-pooler.c-7.us-east-2.aws.neon.tech
+2026-11-17 08:34:05 | INFO     | run_id=20261117T053358Z-0681fe | pipeline | Sheet validation passed
+All checks passed.
+2026-11-17 08:34:10 | INFO     | run_id=20261117T053358Z-0681fe | sheets | read   Daily_Production     451 rows
+2026-11-17 08:34:10 | INFO     | run_id=20261117T053358Z-0681fe | sheets | read   Sales                118 rows
+2026-11-17 08:34:11 | INFO     | run_id=20261117T053358Z-0681fe | sheets | read   Ledger               209 rows
+2026-11-17 08:34:12 | INFO     | run_id=20261117T053358Z-0681fe | sheets | read   Stock_Counts          11 rows
+2026-11-17 08:34:12 | INFO     | run_id=20261117T053358Z-0681fe | sheets | read   Events                21 rows
+2026-11-17 08:34:13 | INFO     | run_id=20261117T053358Z-0681fe | sheets | read   Lists                 12 rows
+2026-11-17 08:34:13 | INFO     | run_id=20261117T053358Z-0681fe | sheets | read   Settings               4 rows
+2026-11-17 08:34:17 | INFO     | run_id=20261117T053358Z-0681fe | db | ran 000_create_schemas.sql
+2026-11-17 08:34:17 | INFO     | run_id=20261117T053358Z-0681fe | db | ran 001_raw.sql
+2026-11-17 08:34:18 | INFO     | run_id=20261117T053358Z-0681fe | db | ran 002_staging.sql
+2026-11-17 08:34:18 | INFO     | run_id=20261117T053358Z-0681fe | db | ran 003_marts.sql
+2026-11-17 08:34:19 | INFO     | run_id=20261117T053358Z-0681fe | load | insert Daily_Production       0 new rows
+2026-11-17 08:34:19 | INFO     | run_id=20261117T053358Z-0681fe | load | insert Sales                  0 new rows
+2026-11-17 08:34:19 | INFO     | run_id=20261117T053358Z-0681fe | load | insert Ledger                 0 new rows
+2026-11-17 08:34:20 | INFO     | run_id=20261117T053358Z-0681fe | load | insert Stock_Counts           0 new rows
+2026-11-17 08:34:20 | INFO     | run_id=20261117T053358Z-0681fe | load | insert Events                 0 new rows
+2026-11-17 08:34:20 | INFO     | run_id=20261117T053358Z-0681fe | load | insert Lists                  0 new rows
+2026-11-17 08:34:21 | INFO     | run_id=20261117T053358Z-0681fe | load | insert Settings               0 new rows
+2026-11-17 08:34:21 | INFO     | run_id=20261117T053358Z-0681fe | db | ran 001_load_staging.sql
+2026-11-17 08:34:22 | INFO     | run_id=20261117T053358Z-0681fe | db | ran 001_missing_days.sql
+2026-11-17 08:34:22 | INFO     | run_id=20261117T053358Z-0681fe | db | ran 002_eggs_birds_check.sql
+2026-11-17 08:34:26 | INFO     | run_id=20261117T053358Z-0681fe | dq | check  negative_values        0 issues
+2026-11-17 08:34:28 | INFO     | run_id=20261117T053358Z-0681fe | dq | check  missing_customers     43 issues
+2026-11-17 08:34:28 | INFO     | run_id=20261117T053358Z-0681fe | dq | check  unpaid_sales           5 issues
+2026-11-17 08:34:29 | INFO     | run_id=20261117T053358Z-0681fe | pipeline | END ingest | status=SUCCEEDED | duration_s=30.7
+2026-11-17 16:34:59 | INFO     | run_id=20261117T133459Z-43a1c8 | pipeline | START ingest | host=ep-floral-hill-b5w4hklg-pooler.c-7.us-east-2.aws.neon.tech
+2026-11-17 16:35:11 | WARNING  | run_id=20261117T133459Z-43a1c8 | urllib3.connectionpool | Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='oauth2.googleapis.com', port=443): Failed to resolve 'oauth2.googleapis.com' ([Errno 11001] getaddrinfo failed)")': /token
+2026-11-17 16:35:22 | WARNING  | run_id=20261117T133459Z-43a1c8 | urllib3.connectionpool | Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NameResolutionError("HTTPSConnection(host='oauth2.googleapis.com', port=443): Failed to resolve 'oauth2.googleapis.com' ([Errno 11001] getaddrinfo failed)")': /token
+2026-11-17 16:36:10 | ERROR    | run_id=20261117T133459Z-43a1c8 | pipeline | END ingest | status=FAILED | duration_s=70.5
+Traceback (most recent call last):
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\urllib3\connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1411, in getresponse
+    response.begin()
+  File "C:\Users\Lewis Maina\AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 324, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 293, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\urllib3\util\retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\urllib3\connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 1411, in getresponse
+    response.begin()
+  File "C:\Users\Lewis Maina\AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 324, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\AppData\Local\Programs\Python\Python312\Lib\http\client.py", line 293, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\ingest.py", line 57, in ingest_data
+    run_pipeline(run_id)
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\ingest.py", line 33, in run_pipeline
+    sh = open_sheet()
+         ^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\sheets.py", line 18, in open_sheet
+    return gc.open_by_key(os.environ["SHEET_ID"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\gspread\client.py", line 168, in open_by_key
+    spreadsheet = Spreadsheet(self.http_client, {"id": key})
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\gspread\spreadsheet.py", line 29, in __init__
+    metadata = self.fetch_sheet_metadata()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\gspread\spreadsheet.py", line 230, in fetch_sheet_metadata
+    return self.client.fetch_sheet_metadata(self.id, params=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\gspread\http_client.py", line 305, in fetch_sheet_metadata
+    r = self.request("get", url, params=params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\gspread\http_client.py", line 114, in request
+    response = self.session.request(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\google\auth\transport\requests.py", line 729, in request
+    response = super(AuthorizedSession, self).request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\requests\adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+2026-11-17 16:36:10 | WARNING  | run_id=- | urllib3.connectionpool | Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'RemoteDisconnected('Remote end closed connection without response')': /v1/projects/-/serviceAccounts/farm-sheet-reader@makuyu.iam.gserviceaccount.com/allowedLocations
+2026-11-17 16:51:47 | INFO     | run_id=20261117T135147Z-a2b842 | pipeline | START ingest | host=ep-floral-hill-b5w4hklg-pooler.c-7.us-east-2.aws.neon.tech
+2026-11-17 16:52:00 | INFO     | run_id=20261117T135147Z-a2b842 | pipeline | Sheet validation passed
+All checks passed.
+2026-11-17 16:52:15 | INFO     | run_id=20261117T135147Z-a2b842 | sheets | read   Daily_Production     451 rows
+2026-11-17 16:52:16 | INFO     | run_id=20261117T135147Z-a2b842 | sheets | read   Sales                118 rows
+2026-11-17 16:52:17 | INFO     | run_id=20261117T135147Z-a2b842 | sheets | read   Ledger               209 rows
+2026-11-17 16:52:18 | INFO     | run_id=20261117T135147Z-a2b842 | sheets | read   Stock_Counts          11 rows
+2026-11-17 16:52:18 | INFO     | run_id=20261117T135147Z-a2b842 | sheets | read   Events                21 rows
+2026-11-17 16:52:19 | INFO     | run_id=20261117T135147Z-a2b842 | sheets | read   Lists                 12 rows
+2026-11-17 16:52:20 | INFO     | run_id=20261117T135147Z-a2b842 | sheets | read   Settings               4 rows
+2026-11-17 16:52:30 | INFO     | run_id=20261117T135147Z-a2b842 | db | ran 000_create_schemas.sql
+2026-11-17 16:52:30 | INFO     | run_id=20261117T135147Z-a2b842 | db | ran 001_raw.sql
+2026-11-17 16:52:31 | INFO     | run_id=20261117T135147Z-a2b842 | db | ran 002_staging.sql
+2026-11-17 16:52:31 | INFO     | run_id=20261117T135147Z-a2b842 | db | ran 003_marts.sql
+2026-11-17 16:52:41 | INFO     | run_id=20261117T135147Z-a2b842 | load | insert Daily_Production     451 new rows
+2026-11-17 16:52:52 | INFO     | run_id=20261117T135147Z-a2b842 | load | insert Sales                118 new rows
+2026-11-17 16:52:55 | INFO     | run_id=20261117T135147Z-a2b842 | load | insert Ledger               209 new rows
+2026-11-17 16:52:56 | INFO     | run_id=20261117T135147Z-a2b842 | load | insert Stock_Counts          11 new rows
+2026-11-17 16:52:57 | INFO     | run_id=20261117T135147Z-a2b842 | load | insert Events                21 new rows
+2026-11-17 16:52:58 | INFO     | run_id=20261117T135147Z-a2b842 | load | insert Lists                 12 new rows
+2026-11-17 16:52:58 | INFO     | run_id=20261117T135147Z-a2b842 | load | insert Settings               4 new rows
+2026-11-17 16:52:59 | INFO     | run_id=20261117T135147Z-a2b842 | db | ran 001_load_staging.sql
+2026-11-17 16:52:59 | INFO     | run_id=20261117T135147Z-a2b842 | db | ran 001_missing_days.sql
+2026-11-17 16:53:00 | INFO     | run_id=20261117T135147Z-a2b842 | db | ran 002_eggs_birds_check.sql
+2026-11-17 16:53:03 | INFO     | run_id=20261117T135147Z-a2b842 | dq | check  negative_values        0 issues
+2026-11-17 16:53:04 | INFO     | run_id=20261117T135147Z-a2b842 | dq | check  missing_customers     43 issues
+2026-11-17 16:53:05 | INFO     | run_id=20261117T135147Z-a2b842 | dq | check  unpaid_sales           5 issues
+2026-11-17 16:53:05 | INFO     | run_id=20261117T135147Z-a2b842 | pipeline | END ingest | status=SUCCEEDED | duration_s=77.9
+2026-11-23 12:54:11 | INFO     | run_id=20261123T095411Z-44d21d | pipeline | START ingest | host=ep-misty-credit-b5kyxx1p-pooler.c-7.us-east-2.aws.neon.tech
+2026-11-23 12:54:18 | INFO     | run_id=20261123T095411Z-44d21d | pipeline | Sheet validation passed
+All checks passed.
+2026-11-23 12:54:22 | INFO     | run_id=20261123T095411Z-44d21d | sheets | read   Daily_Production     451 rows
+2026-11-23 12:54:23 | INFO     | run_id=20261123T095411Z-44d21d | sheets | read   Sales                118 rows
+2026-11-23 12:54:23 | INFO     | run_id=20261123T095411Z-44d21d | sheets | read   Ledger               209 rows
+2026-11-23 12:54:23 | INFO     | run_id=20261123T095411Z-44d21d | sheets | read   Stock_Counts          11 rows
+2026-11-23 12:54:24 | INFO     | run_id=20261123T095411Z-44d21d | sheets | read   Events                21 rows
+2026-11-23 12:54:24 | INFO     | run_id=20261123T095411Z-44d21d | sheets | read   Lists                 12 rows
+2026-11-23 12:54:24 | INFO     | run_id=20261123T095411Z-44d21d | sheets | read   Settings               4 rows
+2026-11-23 12:54:27 | INFO     | run_id=20261123T095411Z-44d21d | db | ran 000_create_schemas.sql
+2026-11-23 12:54:27 | INFO     | run_id=20261123T095411Z-44d21d | db | ran 001_raw.sql
+2026-11-23 12:54:27 | INFO     | run_id=20261123T095411Z-44d21d | db | ran 002_staging.sql
+2026-11-23 12:54:27 | INFO     | run_id=20261123T095411Z-44d21d | db | ran 003_marts.sql
+2026-11-23 12:54:28 | INFO     | run_id=20261123T095411Z-44d21d | load | insert Daily_Production     451 new rows
+2026-11-23 12:54:29 | INFO     | run_id=20261123T095411Z-44d21d | load | insert Sales                118 new rows
+2026-11-23 12:54:30 | INFO     | run_id=20261123T095411Z-44d21d | load | insert Ledger               209 new rows
+2026-11-23 12:54:30 | INFO     | run_id=20261123T095411Z-44d21d | load | insert Stock_Counts          11 new rows
+2026-11-23 12:54:30 | INFO     | run_id=20261123T095411Z-44d21d | load | insert Events                21 new rows
+2026-11-23 12:54:31 | INFO     | run_id=20261123T095411Z-44d21d | load | insert Lists                 12 new rows
+2026-11-23 12:54:31 | INFO     | run_id=20261123T095411Z-44d21d | load | insert Settings               4 new rows
+2026-11-23 12:54:32 | INFO     | run_id=20261123T095411Z-44d21d | db | ran 001_load_staging.sql
+2026-11-23 12:54:32 | INFO     | run_id=20261123T095411Z-44d21d | db | ran 001_missing_days.sql
+2026-11-23 12:54:32 | INFO     | run_id=20261123T095411Z-44d21d | db | ran 002_eggs_birds_check.sql
+2026-11-23 12:54:34 | INFO     | run_id=20261123T095411Z-44d21d | dq | check  negative_values        0 issues
+2026-11-23 12:54:35 | INFO     | run_id=20261123T095411Z-44d21d | dq | check  missing_customers     43 issues
+2026-11-23 12:54:35 | INFO     | run_id=20261123T095411Z-44d21d | dq | check  unpaid_sales           5 issues
+2026-11-23 12:54:36 | INFO     | run_id=20261123T095411Z-44d21d | pipeline | END ingest | status=SUCCEEDED | duration_s=25.1
+2026-11-23 13:01:51 | INFO     | run_id=20261123T100151Z-646fec | pipeline | START ingest | host=ep-misty-credit-b5kyxx1p-pooler.c-7.us-east-2.aws.neon.tech
+2026-11-23 13:01:57 | INFO     | run_id=20261123T100151Z-646fec | pipeline | Sheet validation passed
+All checks passed.
+2026-11-23 13:02:01 | INFO     | run_id=20261123T100151Z-646fec | sheets | read   Daily_Production     451 rows
+2026-11-23 13:02:02 | INFO     | run_id=20261123T100151Z-646fec | sheets | read   Sales                118 rows
+2026-11-23 13:02:02 | INFO     | run_id=20261123T100151Z-646fec | sheets | read   Ledger               209 rows
+2026-11-23 13:02:03 | INFO     | run_id=20261123T100151Z-646fec | sheets | read   Stock_Counts          11 rows
+2026-11-23 13:02:03 | INFO     | run_id=20261123T100151Z-646fec | sheets | read   Events                21 rows
+2026-11-23 13:02:03 | INFO     | run_id=20261123T100151Z-646fec | sheets | read   Lists                 12 rows
+2026-11-23 13:02:04 | INFO     | run_id=20261123T100151Z-646fec | sheets | read   Settings               4 rows
+2026-11-23 13:02:06 | INFO     | run_id=20261123T100151Z-646fec | db | ran 000_create_schemas.sql
+2026-11-23 13:02:06 | INFO     | run_id=20261123T100151Z-646fec | db | ran 001_raw.sql
+2026-11-23 13:02:08 | INFO     | run_id=20261123T100151Z-646fec | db | ran 002_staging.sql
+2026-11-23 13:02:08 | INFO     | run_id=20261123T100151Z-646fec | db | ran 003_marts.sql
+2026-11-23 13:02:08 | INFO     | run_id=20261123T100151Z-646fec | load | insert Daily_Production       0 new rows
+2026-11-23 13:02:09 | INFO     | run_id=20261123T100151Z-646fec | load | insert Sales                  0 new rows
+2026-11-23 13:02:09 | INFO     | run_id=20261123T100151Z-646fec | load | insert Ledger                 0 new rows
+2026-11-23 13:02:09 | INFO     | run_id=20261123T100151Z-646fec | load | insert Stock_Counts           0 new rows
+2026-11-23 13:02:09 | INFO     | run_id=20261123T100151Z-646fec | load | insert Events                 0 new rows
+2026-11-23 13:02:10 | INFO     | run_id=20261123T100151Z-646fec | load | insert Lists                  0 new rows
+2026-11-23 13:02:10 | INFO     | run_id=20261123T100151Z-646fec | load | insert Settings               0 new rows
+2026-11-23 13:02:11 | INFO     | run_id=20261123T100151Z-646fec | db | ran 001_load_staging.sql
+2026-11-23 13:02:11 | INFO     | run_id=20261123T100151Z-646fec | db | ran 001_missing_days.sql
+2026-11-23 13:02:12 | INFO     | run_id=20261123T100151Z-646fec | db | ran 002_eggs_birds_check.sql
+2026-11-23 13:02:14 | INFO     | run_id=20261123T100151Z-646fec | dq | check  negative_values        0 issues
+2026-11-23 13:02:17 | INFO     | run_id=20261123T100151Z-646fec | dq | check  missing_customers     43 issues
+2026-11-23 13:02:17 | INFO     | run_id=20261123T100151Z-646fec | dq | check  unpaid_sales           5 issues
+2026-11-23 13:02:17 | ERROR    | run_id=20261123T100151Z-646fec | pipeline | END ingest | status=FAILED | duration_s=26.4
+Traceback (most recent call last):
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\ingest.py", line 60, in ingest_data
+    run_pipeline(run_id)
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\ingest.py", line 49, in run_pipeline
+    run_marts(conn, MARTS_DIR, {"run_id": run_id})
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\marts.py", line 23, in run_marts
+    conn.execute(f.read_text(), params)
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\psycopg\connection.py", line 304, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.InvalidTableDefinition: cannot drop columns from view
+2026-11-23 13:05:13 | INFO     | run_id=20261123T100513Z-519ee0 | pipeline | START ingest | host=ep-misty-credit-b5kyxx1p-pooler.c-7.us-east-2.aws.neon.tech
+2026-11-23 13:05:19 | INFO     | run_id=20261123T100513Z-519ee0 | pipeline | Sheet validation passed
+All checks passed.
+2026-11-23 13:05:24 | INFO     | run_id=20261123T100513Z-519ee0 | sheets | read   Daily_Production     451 rows
+2026-11-23 13:05:24 | INFO     | run_id=20261123T100513Z-519ee0 | sheets | read   Sales                118 rows
+2026-11-23 13:05:24 | INFO     | run_id=20261123T100513Z-519ee0 | sheets | read   Ledger               209 rows
+2026-11-23 13:05:25 | INFO     | run_id=20261123T100513Z-519ee0 | sheets | read   Stock_Counts          11 rows
+2026-11-23 13:05:25 | INFO     | run_id=20261123T100513Z-519ee0 | sheets | read   Events                21 rows
+2026-11-23 13:05:26 | INFO     | run_id=20261123T100513Z-519ee0 | sheets | read   Lists                 12 rows
+2026-11-23 13:05:26 | INFO     | run_id=20261123T100513Z-519ee0 | sheets | read   Settings               4 rows
+2026-11-23 13:05:28 | INFO     | run_id=20261123T100513Z-519ee0 | db | ran 000_create_schemas.sql
+2026-11-23 13:05:28 | INFO     | run_id=20261123T100513Z-519ee0 | db | ran 001_raw.sql
+2026-11-23 13:05:29 | INFO     | run_id=20261123T100513Z-519ee0 | db | ran 002_staging.sql
+2026-11-23 13:05:29 | INFO     | run_id=20261123T100513Z-519ee0 | load | insert Daily_Production       0 new rows
+2026-11-23 13:05:29 | INFO     | run_id=20261123T100513Z-519ee0 | load | insert Sales                  0 new rows
+2026-11-23 13:05:29 | INFO     | run_id=20261123T100513Z-519ee0 | load | insert Ledger                 0 new rows
+2026-11-23 13:05:30 | INFO     | run_id=20261123T100513Z-519ee0 | load | insert Stock_Counts           0 new rows
+2026-11-23 13:05:30 | INFO     | run_id=20261123T100513Z-519ee0 | load | insert Events                 0 new rows
+2026-11-23 13:05:30 | INFO     | run_id=20261123T100513Z-519ee0 | load | insert Lists                  0 new rows
+2026-11-23 13:05:30 | INFO     | run_id=20261123T100513Z-519ee0 | load | insert Settings               0 new rows
+2026-11-23 13:05:31 | INFO     | run_id=20261123T100513Z-519ee0 | db | ran 001_load_staging.sql
+2026-11-23 13:05:31 | INFO     | run_id=20261123T100513Z-519ee0 | db | ran 001_missing_days.sql
+2026-11-23 13:05:31 | INFO     | run_id=20261123T100513Z-519ee0 | db | ran 002_eggs_birds_check.sql
+2026-11-23 13:05:34 | INFO     | run_id=20261123T100513Z-519ee0 | dq | check  negative_values        0 issues
+2026-11-23 13:05:34 | INFO     | run_id=20261123T100513Z-519ee0 | dq | check  missing_customers     43 issues
+2026-11-23 13:05:35 | INFO     | run_id=20261123T100513Z-519ee0 | dq | check  unpaid_sales           5 issues
+2026-11-23 13:05:35 | ERROR    | run_id=20261123T100513Z-519ee0 | pipeline | END ingest | status=FAILED | duration_s=21.8
+Traceback (most recent call last):
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\ingest.py", line 60, in ingest_data
+    run_pipeline(run_id)
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\ingest.py", line 49, in run_pipeline
+    run_marts(conn, MARTS_DIR)
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\marts.py", line 23, in run_marts
+    conn.execute(f.read_text(), params)
+  File "C:\Users\Lewis Maina\Big Data\Data Engineering\Makuyu_Project\MakuyuPipeline\.venv\Lib\site-packages\psycopg\connection.py", line 304, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.InvalidTableDefinition: cannot drop columns from view
+2026-11-23 13:07:14 | INFO     | run_id=20261123T100714Z-5da546 | pipeline | START ingest | host=ep-misty-credit-b5kyxx1p-pooler.c-7.us-east-2.aws.neon.tech
+2026-11-23 13:07:19 | INFO     | run_id=20261123T100714Z-5da546 | pipeline | Sheet validation passed
+All checks passed.
+2026-11-23 13:07:24 | INFO     | run_id=20261123T100714Z-5da546 | sheets | read   Daily_Production     451 rows
+2026-11-23 13:07:24 | INFO     | run_id=20261123T100714Z-5da546 | sheets | read   Sales                118 rows
+2026-11-23 13:07:25 | INFO     | run_id=20261123T100714Z-5da546 | sheets | read   Ledger               209 rows
+2026-11-23 13:07:26 | INFO     | run_id=20261123T100714Z-5da546 | sheets | read   Stock_Counts          11 rows
+2026-11-23 13:07:27 | INFO     | run_id=20261123T100714Z-5da546 | sheets | read   Events                21 rows
+2026-11-23 13:07:27 | INFO     | run_id=20261123T100714Z-5da546 | sheets | read   Lists                 12 rows
+2026-11-23 13:07:28 | INFO     | run_id=20261123T100714Z-5da546 | sheets | read   Settings               4 rows
+2026-11-23 13:07:29 | INFO     | run_id=20261123T100714Z-5da546 | db | ran 000_create_schemas.sql
+2026-11-23 13:07:30 | INFO     | run_id=20261123T100714Z-5da546 | db | ran 001_raw.sql
+2026-11-23 13:07:30 | INFO     | run_id=20261123T100714Z-5da546 | db | ran 002_staging.sql
+2026-11-23 13:07:30 | INFO     | run_id=20261123T100714Z-5da546 | load | insert Daily_Production       0 new rows
+2026-11-23 13:07:30 | INFO     | run_id=20261123T100714Z-5da546 | load | insert Sales                  0 new rows
+2026-11-23 13:07:31 | INFO     | run_id=20261123T100714Z-5da546 | load | insert Ledger                 0 new rows
+2026-11-23 13:07:31 | INFO     | run_id=20261123T100714Z-5da546 | load | insert Stock_Counts           0 new rows
+2026-11-23 13:07:31 | INFO     | run_id=20261123T100714Z-5da546 | load | insert Events                 0 new rows
+2026-11-23 13:07:31 | INFO     | run_id=20261123T100714Z-5da546 | load | insert Lists                  0 new rows
+2026-11-23 13:07:31 | INFO     | run_id=20261123T100714Z-5da546 | load | insert Settings               0 new rows
+2026-11-23 13:07:32 | INFO     | run_id=20261123T100714Z-5da546 | db | ran 001_load_staging.sql
+2026-11-23 13:07:32 | INFO     | run_id=20261123T100714Z-5da546 | db | ran 001_missing_days.sql
+2026-11-23 13:07:32 | INFO     | run_id=20261123T100714Z-5da546 | db | ran 002_eggs_birds_check.sql
+2026-11-23 13:07:34 | INFO     | run_id=20261123T100714Z-5da546 | dq | check  negative_values        0 issues
+2026-11-23 13:07:35 | INFO     | run_id=20261123T100714Z-5da546 | dq | check  missing_customers     43 issues
+2026-11-23 13:07:35 | INFO     | run_id=20261123T100714Z-5da546 | dq | check  unpaid_sales           5 issues
+2026-11-23 13:07:35 | INFO     | run_id=20261123T100714Z-5da546 | db | ran 001_daily_metrics.sql
+2026-11-23 13:07:36 | INFO     | run_id=20261123T100714Z-5da546 | db | ran 002_stock_expected.sql
+2026-11-23 13:07:36 | INFO     | run_id=20261123T100714Z-5da546 | db | ran 003_sales_summary.sql
+2026-11-23 13:07:36 | INFO     | run_id=20261123T100714Z-5da546 | db | ran 004_unpaid_balances.sql
+2026-11-23 13:07:36 | INFO     | run_id=20261123T100714Z-5da546 | db | ran 005_monthly_money.sql
+2026-11-23 13:07:37 | INFO     | run_id=20261123T100714Z-5da546 | db | ran 006_alerts.sql
+2026-11-23 13:07:37 | INFO     | run_id=20261123T100714Z-5da546 | pipeline | END ingest | status=SUCCEEDED | duration_s=23.2
+2026-12-02 17:21:34 | INFO     | run_id=20261202T142134Z-272557 | pipeline | START ingest | host=ep-dry-night-b56bd2f0-pooler.c-7.us-east-2.aws.neon.tech
+2026-12-02 17:21:42 | INFO     | run_id=20261202T142134Z-272557 | pipeline | Sheet validation passed
+All checks passed.
+2026-12-02 17:21:47 | INFO     | run_id=20261202T142134Z-272557 | sheets | read   Daily_Production     451 rows
+2026-12-02 17:21:48 | INFO     | run_id=20261202T142134Z-272557 | sheets | read   Sales                118 rows
+2026-12-02 17:21:49 | INFO     | run_id=20261202T142134Z-272557 | sheets | read   Ledger               209 rows
+2026-12-02 17:21:49 | INFO     | run_id=20261202T142134Z-272557 | sheets | read   Stock_Counts          11 rows
+2026-12-02 17:21:50 | INFO     | run_id=20261202T142134Z-272557 | sheets | read   Events                21 rows
+2026-12-02 17:21:50 | INFO     | run_id=20261202T142134Z-272557 | sheets | read   Lists                 12 rows
+2026-12-02 17:21:51 | INFO     | run_id=20261202T142134Z-272557 | sheets | read   Settings               4 rows
+2026-12-02 17:21:56 | INFO     | run_id=20261202T142134Z-272557 | db | ran 000_create_schemas.sql
+2026-12-02 17:21:56 | INFO     | run_id=20261202T142134Z-272557 | db | ran 001_raw.sql
+2026-12-02 17:21:57 | INFO     | run_id=20261202T142134Z-272557 | db | ran 002_staging.sql
+2026-12-02 17:22:00 | INFO     | run_id=20261202T142134Z-272557 | load | insert Daily_Production     451 new rows
+2026-12-02 17:22:01 | INFO     | run_id=20261202T142134Z-272557 | load | insert Sales                118 new rows
+2026-12-02 17:22:02 | INFO     | run_id=20261202T142134Z-272557 | load | insert Ledger               209 new rows
+2026-12-02 17:22:02 | INFO     | run_id=20261202T142134Z-272557 | load | insert Stock_Counts          11 new rows
+2026-12-02 17:22:03 | INFO     | run_id=20261202T142134Z-272557 | load | insert Events                21 new rows
+2026-12-02 17:22:03 | INFO     | run_id=20261202T142134Z-272557 | load | insert Lists                 12 new rows
+2026-12-02 17:22:04 | INFO     | run_id=20261202T142134Z-272557 | load | insert Settings               4 new rows
+2026-12-02 17:22:04 | INFO     | run_id=20261202T142134Z-272557 | db | ran 001_load_staging.sql
+2026-12-02 17:22:05 | INFO     | run_id=20261202T142134Z-272557 | db | ran 001_missing_days.sql
+2026-12-02 17:22:05 | INFO     | run_id=20261202T142134Z-272557 | db | ran 002_eggs_birds_check.sql
+2026-12-02 17:22:08 | INFO     | run_id=20261202T142134Z-272557 | dq | check  negative_values        0 issues
+2026-12-02 17:22:09 | INFO     | run_id=20261202T142134Z-272557 | dq | check  missing_customers     43 issues
+2026-12-02 17:22:10 | INFO     | run_id=20261202T142134Z-272557 | dq | check  unpaid_sales           5 issues
+2026-12-02 17:22:10 | INFO     | run_id=20261202T142134Z-272557 | db | ran 001_daily_metrics.sql
+2026-12-02 17:22:11 | INFO     | run_id=20261202T142134Z-272557 | db | ran 002_stock_expected.sql
+2026-12-02 17:22:12 | INFO     | run_id=20261202T142134Z-272557 | db | ran 003_sales_summary.sql
+2026-12-02 17:22:12 | INFO     | run_id=20261202T142134Z-272557 | db | ran 004_unpaid_balances.sql
+2026-12-02 17:22:12 | INFO     | run_id=20261202T142134Z-272557 | db | ran 005_monthly_money.sql
+2026-12-02 17:22:13 | INFO     | run_id=20261202T142134Z-272557 | db | ran 006_alerts.sql
+2026-12-02 17:22:13 | INFO     | run_id=20261202T142134Z-272557 | pipeline | END ingest | status=SUCCEEDED | duration_s=39.3
